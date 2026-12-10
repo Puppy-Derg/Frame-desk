@@ -4,9 +4,11 @@
 #   ./install.sh --system        install into /usr/local (run with sudo)
 #   ./install.sh --install-deps  also install GStreamer plugins via your package manager (uses sudo)
 #   ./install.sh --uninstall     remove what this script installed
+#   ./install.sh --frame [host]  download the latest release and install it on a Steam Frame over SSH
 set -eu
 
 HERE=$(cd "$(dirname "$0")" && pwd)
+[ "${1:-}" = "--frame" ] && { shift; exec sh "$HERE/deploy-frame.sh" "$@"; }
 PREFIX="$HOME/.local"
 DEPS=0
 UNINSTALL=0
@@ -16,7 +18,7 @@ for a in "$@"; do
     --prefix=*) PREFIX=${a#--prefix=} ;;
     --install-deps) DEPS=1 ;;
     --uninstall) UNINSTALL=1 ;;
-    -h|--help) sed -n '2,6p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,7p' "$0"; exit 0 ;;
     *) echo "unknown option: $a" >&2; exit 1 ;;
   esac
 done
