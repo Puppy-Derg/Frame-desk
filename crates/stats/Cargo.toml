@@ -1,0 +1,18 @@
+[package]
+name = "frame-desk-stats"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[features]
+default = ["nvidia"]
+nvidia = ["dep:nvml-wrapper"]
+
+[dependencies]
+frame-desk-core = { path = "../core" }
+sysinfo.workspace = true
+nvml-wrapper = { workspace = true, optional = true }
+
+[dev-dependencies]
+tempfile = "3.23"

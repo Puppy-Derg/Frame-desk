@@ -1,0 +1,41 @@
+{
+  "app-id": "org.framedesk.Headset",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "25.08",
+  "sdk": "org.freedesktop.Sdk",
+  "command": "frame-desk-headset",
+  "only-arches": ["aarch64"],
+  "finish-args": [
+    "--share=network",
+    "--share=ipc",
+    "--device=dri",
+    "--filesystem=xdg-run:rw",
+    "--filesystem=~/.local/share/Steam:ro",
+    "--filesystem=~/.steam:ro"
+  ],
+  "modules": [
+    {
+      "name": "frame-desk-headset",
+      "buildsystem": "simple",
+      "build-options": {
+        "build-args": ["--share=network"],
+        "env": {
+          "CARGO_HOME": "/run/build/frame-desk-headset/cargo"
+        }
+      },
+      "build-commands": [
+        "cargo build --release --locked -p frame-desk-headset",
+        "install -Dm755 target/release/frame-desk-headset /app/bin/frame-desk-headset",
+        "install -Dm644 packaging/org.framedesk.Headset.desktop /app/share/applications/org.framedesk.Headset.desktop",
+        "install -Dm644 packaging/org.framedesk.Headset.metainfo.xml /app/share/metainfo/org.framedesk.Headset.metainfo.xml",
+        "install -Dm644 packaging/org.framedesk.Headset.svg /app/share/icons/hicolor/scalable/apps/org.framedesk.Headset.svg"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": ".."
+        }
+      ]
+    }
+  ]
+}

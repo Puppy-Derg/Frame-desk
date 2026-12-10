@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.framedesk.Headset</id>
+  <name>Frame Desk Steam Frame</name>
+  <summary>Place a remote desktop in the SteamVR world</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-only</project_license>
+  <developer id="org.framedesk">
+    <name>Frame Desk contributors</name>
+  </developer>
+  <description>
+    <p>Receives a paired PC's desktop and presents it as a movable OpenVR overlay with recentering and wrist-attached performance statistics.</p>
+    <p>Use the command-line interface to pair with a local host, start the reconnect loop, and adjust bandwidth. OpenVR runtime access from the sandbox must be verified on Steam Frame.</p>
+  </description>
+  <launchable type="desktop-id">org.framedesk.Headset.desktop</launchable>
+  <provides>
+    <binary>frame-desk-headset</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-10"/>
+  </releases>
+</component>

@@ -1,0 +1,40 @@
+{
+  "app-id": "org.framedesk.Host",
+  "runtime": "org.freedesktop.Platform",
+  "runtime-version": "25.08",
+  "sdk": "org.freedesktop.Sdk",
+  "command": "frame-desk-host",
+  "finish-args": [
+    "--share=network",
+    "--device=dri",
+    "--talk-name=org.freedesktop.portal.Desktop",
+    "--filesystem=/sys/class/drm:ro",
+    "--filesystem=/sys/devices:ro",
+    "--filesystem=/proc/driver/nvidia:ro"
+  ],
+  "modules": [
+    {
+      "name": "frame-desk-host",
+      "buildsystem": "simple",
+      "build-options": {
+        "build-args": ["--share=network"],
+        "env": {
+          "CARGO_HOME": "/run/build/frame-desk-host/cargo"
+        }
+      },
+      "build-commands": [
+        "cargo build --release --locked -p frame-desk-host",
+        "install -Dm755 target/release/frame-desk-host /app/bin/frame-desk-host",
+        "install -Dm644 packaging/org.framedesk.Host.desktop /app/share/applications/org.framedesk.Host.desktop",
+        "install -Dm644 packaging/org.framedesk.Host.metainfo.xml /app/share/metainfo/org.framedesk.Host.metainfo.xml",
+        "install -Dm644 packaging/org.framedesk.Host.svg /app/share/icons/hicolor/scalable/apps/org.framedesk.Host.svg"
+      ],
+      "sources": [
+        {
+          "type": "dir",
+          "path": ".."
+        }
+      ]
+    }
+  ]
+}

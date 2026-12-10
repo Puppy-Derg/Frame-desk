@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.framedesk.Host</id>
+  <name>Frame Desk PC Host</name>
+  <summary>Low-bandwidth Wayland desktop streaming host</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-only</project_license>
+  <developer id="org.framedesk">
+    <name>Frame Desk contributors</name>
+  </developer>
+  <description>
+    <p>Captures a Linux Wayland monitor through the desktop portal and sends H.264 video to a paired Steam Frame on the local network.</p>
+    <p>The command-line interface provides six-digit PIN pairing, reconnect tokens, CPU and GPU telemetry, and adjustable streaming bandwidth. This package does not include the native SteamVR companion.</p>
+  </description>
+  <launchable type="desktop-id">org.framedesk.Host.desktop</launchable>
+  <provides>
+    <binary>frame-desk-host</binary>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-10"/>
+  </releases>
+</component>

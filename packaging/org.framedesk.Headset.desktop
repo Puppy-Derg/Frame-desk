@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Frame Desk Steam Frame
+Comment=Pair and connect to a Frame Desk PC host
+Exec=flatpak run org.framedesk.Headset --help
+Icon=org.framedesk.Headset
+Terminal=true
+Categories=AudioVideo;
+Keywords=VR;desktop;streaming;SteamVR;

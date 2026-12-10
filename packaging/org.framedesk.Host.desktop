@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Frame Desk PC Host
+Comment=Stream a Wayland desktop to a paired Steam Frame
+Exec=flatpak run org.framedesk.Host serve --pair
+Icon=org.framedesk.Host
+Terminal=true
+Categories=AudioVideo;
+Keywords=VR;desktop;streaming;Wayland;

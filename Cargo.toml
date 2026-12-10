@@ -1,0 +1,54 @@
+[workspace]
+members = [
+    "apps/host",
+    "apps/headset",
+    "apps/steamvr",
+    "crates/core",
+    "crates/openvr",
+    "crates/stats",
+    "crates/video",
+]
+resolver = "2"
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.89"
+license = "AGPL-3.0-only"
+
+[workspace.dependencies]
+anyhow = "1.0"
+ashpd = { version = "0.14", features = ["screencast"] }
+base64 = "0.22"
+bytes = "1.10"
+chacha20poly1305 = "0.10"
+clap = { version = "4.5", features = ["derive"] }
+directories = "6.0"
+futures-util = { version = "0.3", features = ["sink"] }
+font8x8 = "0.3"
+gstreamer = "0.25"
+gstreamer-app = "0.25"
+gstreamer-video = "0.25"
+hkdf = "0.12"
+hmac = "0.12"
+if-addrs = "0.13"
+nvml-wrapper = "0.11"
+openvr_sys_bindings = "2.0.3"
+png = "0.18"
+rand = "0.9"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+spake2 = { version = "0.4", features = ["std"] }
+sysinfo = "0.37"
+thiserror = "2.0"
+tokio = { version = "1.48", features = ["fs", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+toml = "0.9"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+uuid = { version = "1.18", features = ["serde", "v4"] }
+zeroize = { version = "1.8", features = ["derive"] }
+
+[profile.release]
+lto = "thin"
+strip = "debuginfo"

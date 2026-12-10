@@ -1,0 +1,11 @@
+[package]
+name = "frame-desk-openvr"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+openvr_sys_bindings.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
