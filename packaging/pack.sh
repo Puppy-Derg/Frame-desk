@@ -5,7 +5,7 @@ cd "$(dirname "$0")/.."
 R=$PWD/release-artifacts; rm -rf "$R"; mkdir -p "$R/stage"
 pack() { # name, then binaries; app ids chosen by binary
   n=$1; shift; d=$R/stage/$n; mkdir -p "$d/share"
-  cp LICENSE packaging/install.sh packaging/deploy-frame.sh "$d/"
+  cp LICENSE packaging/install.sh "$d/"
   for f in "$@"; do cp "$f" "$d/"
     case $(basename "$f") in
       frame-desk-host) id=Host ;; frame-desk-headset) id=Headset ;; *) continue ;; esac
